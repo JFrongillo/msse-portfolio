@@ -1,1 +1,27 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+
+
+:root {
+  --prussian-blue: #0b132b;
+  --space-indigo: #1c2541;
+  --dusk-blue: #3a506b;
+  --tropical-teal: #5bc0be;
+  --neon-ice: #6fffe9;
+  --font-sans: 'Manrope', sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+body {
+  font-family: var(--font-sans);
+}
+body {
+  margin: 0;
+  background-color: var(--prussian-blue);
+  color: var(--neon-ice);
+}

@@ -1,0 +1,237 @@
+.main-page-hero {
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, var(--prussian-blue) 0%, var(--space-indigo) 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--tropical-teal) 0%, transparent 70%);
+    opacity: 0.05;
+    pointer-events: none;
+  }
+}
+
+.hero-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-image-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.hero-image {
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--tropical-teal);
+  display: block;
+  box-shadow: 0 20px 40px rgb(11 19 43 / 60%);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-image-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--tropical-teal) 0%, transparent 70%);
+  opacity: 0.15;
+  z-index: 1;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.25;
+  }
+}
+
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, var(--tropical-teal), var(--neon-ice));
+  color: var(--prussian-blue);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hero-title-main {
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: var(--tropical-teal);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hero-title-accent {
+  font-size: 4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--neon-ice), var(--tropical-teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.hero-description {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--tropical-teal);
+  max-width: 540px;
+  margin: 0;
+  opacity: 0.95;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.875rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--tropical-teal), var(--neon-ice));
+  color: var(--prussian-blue);
+  box-shadow: 0 4px 12px rgb(91 192 190 / 30%);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(91 192 190 / 45%);
+  }
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--neon-ice);
+  border-color: var(--tropical-teal);
+
+  &:hover {
+    background: var(--tropical-teal);
+    color: var(--prussian-blue);
+    border-color: var(--tropical-teal);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 968px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 3rem;
+  }
+
+  .hero-image {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero-image-glow {
+    width: 300px;
+    height: 300px;
+  }
+
+  .hero-badge {
+    align-self: center;
+  }
+
+  .hero-title-main {
+    font-size: 2rem;
+  }
+
+  .hero-title-accent {
+    font-size: 3rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .hero-cta {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .main-page-hero {
+    padding: 3rem 1.5rem;
+  }
+
+  .hero-image {
+    width: 240px;
+    height: 240px;
+  }
+
+  .hero-image-glow {
+    width: 260px;
+    height: 260px;
+  }
+
+  .hero-title-main {
+    font-size: 1.75rem;
+  }
+
+  .hero-title-accent {
+    font-size: 2.5rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+  }
+}

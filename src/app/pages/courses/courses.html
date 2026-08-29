@@ -1,0 +1,40 @@
+<section class="courses-section">
+  <div class="courses-container">
+    <div class="courses-header">
+      <h1 class="courses-title">Decision Records</h1>
+      <p class="courses-subtitle">
+        Architecture Decision Records (ADRs) documenting key technical decisions across the MSSE
+        program
+      </p>
+    </div>
+
+    <div class="courses-grid">
+      <article class="course-card" *ngFor="let course of courses">
+        <div class="course-header">
+          <span class="course-code">{{ course.code }}</span>
+          <span class="course-term">{{ course.term }}</span>
+        </div>
+        <h2 class="course-name">{{ course.name }}</h2>
+
+        <div class="course-adrs" *ngIf="course.adrs.length > 0; else noAdrs">
+          <h3 class="adrs-title">Decision Records ({{ course.adrs.length }})</h3>
+          <ul class="adr-list">
+            <li class="adr-item" *ngFor="let adr of course.adrs">
+              <a [routerLink]="['/courses', course.id, adr.id]" class="adr-link">
+                <span class="adr-status" [class]="'status-' + adr.status">{{ adr.status }}</span>
+                <span class="adr-title">{{ adr.title }}</span>
+                <span class="adr-date">{{ adr.date | date: 'MMM d, y' }}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <ng-template #noAdrs>
+          <div class="no-adrs">
+            <p>No decision records yet</p>
+          </div>
+        </ng-template>
+      </article>
+    </div>
+  </div>
+</section>
