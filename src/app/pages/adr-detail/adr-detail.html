@@ -12,25 +12,30 @@
       <header class="adr-header">
         <div class="adr-meta">
           <span class="adr-course-badge">{{ course.code }}</span>
-          <span class="adr-status-badge" [class]="'status-' + adr.status">{{ adr.status }}</span>
-          <span class="adr-date">{{ adr.date | date: 'MMMM d, y' }}</span>
+          <span
+            *ngIf="adr.status as status"
+            class="adr-status-badge"
+            [class]="'status-' + status"
+            >{{ status }}</span
+          >
+          <span *ngIf="adr.date" class="adr-date">{{ adr.date | date: 'MMMM d, y' }}</span>
         </div>
         <h1 class="adr-title">{{ adr.title }}</h1>
         <p class="adr-id">{{ adr.id }}</p>
       </header>
 
       <div class="adr-body">
-        <section class="adr-section-block">
+        <section class="adr-section-block" *ngIf="adr.context">
           <h2 class="section-title">Context</h2>
           <p class="section-content">{{ adr.context }}</p>
         </section>
 
-        <section class="adr-section-block">
+        <section class="adr-section-block" *ngIf="adr.decision">
           <h2 class="section-title">Decision</h2>
           <p class="section-content decision-highlight">{{ adr.decision }}</p>
         </section>
 
-        <section class="adr-section-block">
+        <section class="adr-section-block" *ngIf="adr.consequences">
           <h2 class="section-title">Consequences</h2>
           <p class="section-content">{{ adr.consequences }}</p>
         </section>
@@ -38,6 +43,23 @@
         <section class="adr-section-block" *ngIf="adr.alternatives">
           <h2 class="section-title">Alternatives Considered</h2>
           <p class="section-content">{{ adr.alternatives }}</p>
+        </section>
+
+        <section *ngIf="adr.pdfUrl" class="pdf-section" aria-labelledby="pdf-title">
+          <div class="pdf-heading">
+            <h2 id="pdf-title" class="section-title">Document</h2>
+            <a class="pdf-download" [href]="adr.pdfUrl" target="_blank" rel="noopener">
+              Open or download PDF
+            </a>
+          </div>
+          <p *ngIf="isPdfLoading" class="pdf-message" role="status">Loading document…</p>
+          <p *ngIf="pdfError" class="pdf-message" role="alert">{{ pdfError }}</p>
+          <div
+            #pdfPages
+            class="pdf-pages"
+            tabindex="0"
+            [attr.aria-label]="adr.title + ' pages'"
+          ></div>
         </section>
       </div>
 

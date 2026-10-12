@@ -21,9 +21,14 @@
           <ul class="adr-list">
             <li class="adr-item" *ngFor="let adr of course.adrs">
               <a [routerLink]="['/courses', course.id, adr.id]" class="adr-link">
-                <span class="adr-status" [class]="'status-' + adr.status">{{ adr.status }}</span>
+                <span
+                  *ngIf="adr.status as status"
+                  class="adr-status"
+                  [class]="'status-' + status"
+                  >{{ status }}</span
+                >
                 <span class="adr-title">{{ adr.title }}</span>
-                <span class="adr-date">{{ adr.date | date: 'MMM d, y' }}</span>
+                <span *ngIf="adr.date" class="adr-date">{{ adr.date | date: 'MMM d, y' }}</span>
               </a>
             </li>
           </ul>

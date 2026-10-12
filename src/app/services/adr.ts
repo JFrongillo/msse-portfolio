@@ -4,12 +4,13 @@ export interface ADR {
   id: string;
   title: string;
   courseId: string;
-  date: string;
-  status: 'draft' | 'accepted' | 'superseded';
-  context: string;
-  decision: string;
-  consequences: string;
+  date?: string;
+  status?: 'draft' | 'accepted' | 'superseded';
+  context?: string;
+  decision?: string;
+  consequences?: string;
   alternatives?: string;
+  pdfUrl?: string;
 }
 
 export interface Course {
@@ -30,23 +31,13 @@ export class AdrService {
       code: 'MSSE 601',
       name: 'Software Engineering Foundations',
       term: 'Fall 2026',
-      adrs: 
-      [
-        // {
-        //   id: 'MSSE601-ADR-lifecycle-choice',
-        //   title: 'Development Lifecycle Choice',
-        //   courseId: 'msse601',
-        //   date: '2026-08-28',
-        //   status: 'accepted',
-        //   context:
-        //     'Our team needed to select a software development lifecycle methodology for a project involving uncertain requirements and the need for rapid feedback cycles.',
-        //   decision:
-        //     'We decided to adopt an Agile methodology with two-week sprints, daily standups, and iterative delivery.',
-        //   consequences:
-        //     'This choice allowed us to adapt quickly to changing requirements and maintain regular communication with stakeholders. The sprint structure provided clear checkpoints for delivery and retrospectives. However, it required more frequent meetings and continuous stakeholder engagement.',
-        //   alternatives:
-        //     'We considered Waterfall for its structured approach and predictability, but rejected it due to requirement uncertainty. We also evaluated Kanban, but preferred the time-boxed structure of Scrum sprints.',
-        // },
+      adrs: [
+        {
+          id: 'MSSE601-ADR-software-quality-test-plan',
+          title: 'Kickstarters Software Quality Test Plan',
+          courseId: 'msse601',
+          pdfUrl: '/pdfs/MSSE601_ADR_TestPlanArchitecture.pdf',
+        },
       ],
     },
     // {
