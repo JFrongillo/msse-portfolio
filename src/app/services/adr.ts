@@ -40,13 +40,20 @@ export class AdrService {
         },
       ],
     },
-    // {
-    //   id: 'msse610',
-    //   code: 'MSSE 610',
-    //   name: 'Software Architecture & Design',
-    //   term: 'Spring 2027',
-    //   adrs: [],
-    // },
+    {
+      id: 'msse610',
+      code: 'MSSE 610',
+      name: 'Software Architecture & Design',
+      term: 'Fall 2026',
+      adrs: [
+        {
+          id: 'MSSE610-ADR-separate-physical-inventory-from-rental-availability',
+          title: 'Separate Physical Inventory from Rental Availability',
+          courseId: 'msse610',
+          pdfUrl: '/pdfs/MSSE610_ADR_SeparatePhysicalInventoryfromRentalAvailability.pdf',
+        },
+      ],
+    },
     // {
     //   id: 'msse620',
     //   code: 'MSSE 620',
